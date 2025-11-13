@@ -1,0 +1,118 @@
+# Synthetic Credit Card Fraud Detection Data Generator Configuration
+
+# General Settings
+general:
+  random_seed: 42
+  output_dir: "./data"
+  output_formats: ["csv", "parquet"]  # Options: csv, parquet, json
+
+# Dataset Size
+dataset:
+  num_transactions: 100000
+  fraud_rate: 0.003  # 0.3% fraud rate (realistic for credit card fraud)
+  date_range:
+    start_date: "2023-01-01"
+    end_date: "2024-12-31"
+
+# Customer Demographics
+customers:
+  num_customers: 10000
+  age_distribution:
+    "18-25": 0.15
+    "26-35": 0.25
+    "36-45": 0.25
+    "46-55": 0.20
+    "56-65": 0.10
+    "65+": 0.05
+  account_age_months:
+    min: 1
+    max: 240  # 20 years
+
+# Transaction Parameters
+transactions:
+  amount:
+    legitimate:
+      min: 1.0
+      max: 5000.0
+      mean: 85.0
+      std: 150.0
+    fraud:
+      min: 50.0
+      max: 10000.0
+      mean: 450.0
+      std: 800.0
+
+  merchant_categories:
+    - "Grocery"
+    - "Gas Station"
+    - "Restaurant"
+    - "Online Retail"
+    - "Electronics"
+    - "Clothing"
+    - "Entertainment"
+    - "Travel"
+    - "Healthcare"
+    - "Utilities"
+    - "Home Improvement"
+    - "Jewelry"
+    - "Automotive"
+    - "Education"
+    - "Subscription Services"
+
+  card_types:
+    - "Visa"
+    - "Mastercard"
+    - "American Express"
+    - "Discover"
+
+  transaction_types:
+    online: 0.35
+    in_person: 0.65
+
+# Fraud Scenario Weights (must sum to 1.0)
+fraud_scenarios:
+  card_not_present: 0.25          # Online fraud
+  card_cloning: 0.20              # Physical card skimming
+  account_takeover: 0.15          # Account compromise
+  friendly_fraud: 0.10            # Chargeback abuse
+  amount_manipulation: 0.10       # Unusual amounts
+  geographic_anomaly: 0.10        # Location velocity
+  time_anomaly: 0.05              # Unusual hours
+  merchant_mismatch: 0.03         # Category anomalies
+  multiple_declines: 0.02         # Brute force attempts
+
+# Geographic Settings
+geography:
+  countries:
+    - "US"
+    - "CA"
+    - "GB"
+    - "DE"
+    - "FR"
+    - "AU"
+    - "JP"
+
+  us_states:
+    - "CA"
+    - "NY"
+    - "TX"
+    - "FL"
+    - "IL"
+    - "PA"
+    - "OH"
+    - "GA"
+    - "NC"
+    - "MI"
+
+# Feature Engineering
+features:
+  add_device_fingerprint: true
+  add_ip_geolocation: true
+  add_velocity_features: true
+  add_spending_patterns: true
+  add_merchant_risk_score: true
+
+# Data Quality
+data_quality:
+  missing_data_rate: 0.01  # 1% missing values
+  noise_level: 0.02        # 2% noise in numeric features
